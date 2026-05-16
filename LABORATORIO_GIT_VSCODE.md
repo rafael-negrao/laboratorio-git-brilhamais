@@ -227,11 +227,11 @@ git checkout -b feature/nome-da-funcao
 
 ### Passo 3 — Editar o codigo no VS Code
 
-> **Onde esta o codigo?** O codigo de cada grupo esta em `LABORATORIO_GIT.md`, na secao "Codigo de cada grupo". Abra esse arquivo e copie a implementacao do seu grupo.
+> **Cada grupo escreve o proprio codigo Python.** A especificacao do que cada funcao deve fazer (passos numerados + dicas) esta em `LABORATORIO_GIT.md`, na secao do seu grupo. Use-a como guia para implementar, mas **a logica em Python e tarefa de voces**.
 
 1. No **Explorer** (painel esquerdo), clique em `biblioteca.py`
 2. Localize a funcao do seu grupo (que contem apenas `pass`)
-3. Substitua o `pass` pelo codigo correto (consulte `LABORATORIO_GIT.md`)
+3. Substitua o `pass` pela sua implementacao, seguindo a especificacao do `LABORATORIO_GIT.md`
 
 ```
 ┌──────────────────────────────────────────────────────────┐

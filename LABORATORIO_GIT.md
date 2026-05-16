@@ -259,18 +259,19 @@ git pull origin main
 git checkout -b feature/cadastrar-livro
 ```
 
-Substitua a funcao vazia no `biblioteca.py` por:
+**O que a sua funcao precisa fazer:**
 
-```python
-def cadastrar_livro(livros):
-    titulo = input("Título: ")
-    autor = input("Autor: ")
-    novo_id = max((l["id"] for l in livros), default=0) + 1
-    livros.append({"id": novo_id, "titulo": titulo, "autor": autor, "disponivel": True})
-    salvar_livros(livros)
-    print(f"Livro '{titulo}' cadastrado com ID {novo_id}.")
-    input("Pressione Enter para continuar...")
-```
+1. Pedir ao usuario o **titulo** e o **autor** do livro (use `input(...)`).
+2. Gerar um **novo ID**, que deve ser o maior ID ja existente na lista `livros` somado a 1. Se a lista estiver vazia, o ID inicial e 1.
+3. Adicionar um novo dicionario na lista `livros` com as quatro chaves: `id`, `titulo`, `autor` e `disponivel` (este ultimo comecando como `True`).
+4. Chamar `salvar_livros(livros)` para persistir as alteracoes no `livros.json`.
+5. Imprimir uma mensagem de confirmacao com o titulo e o ID gerados.
+6. Aguardar o usuario pressionar Enter antes de voltar ao menu.
+
+> **Dicas:**
+> - O dicionario de cada livro tem o formato `{"id": ..., "titulo": ..., "autor": ..., "disponivel": ...}`.
+> - Use uma _generator expression_ com `max(..., default=0)` para descobrir o maior ID sem quebrar quando a lista esta vazia.
+> - `input("Pressione Enter para continuar...")` e o padrao usado em todas as outras funcoes do projeto.
 
 **Commit, push e PR:**
 
@@ -292,17 +293,22 @@ git pull origin main
 git checkout -b feature/listar-livros
 ```
 
-Substitua a funcao vazia no `biblioteca.py` por:
+**O que a sua funcao precisa fazer:**
 
-```python
-def listar_livros(livros):
-    if not livros:
-        print("Nenhum livro cadastrado.")
-    for livro in livros:
-        status = "Disponível" if livro["disponivel"] else "Emprestado"
-        print(f"[{livro['id']}] {livro['titulo']} — {livro['autor']} ({status})")
-    input("Pressione Enter para continuar...")
-```
+1. Se a lista `livros` estiver vazia, imprimir `"Nenhum livro cadastrado."` e seguir adiante.
+2. Caso contrario, **percorrer a lista** e, para cada livro, imprimir uma linha no formato:
+
+   ```
+   [<id>] <titulo> — <autor> (<status>)
+   ```
+
+   onde `<status>` deve ser `"Disponível"` quando `disponivel` for `True`, e `"Emprestado"` caso contrario.
+3. Ao final, aguardar o usuario pressionar Enter antes de voltar ao menu.
+
+> **Dicas:**
+> - Use uma expressao condicional (`"Disponível" if ... else "Emprestado"`) para definir o status.
+> - F-strings (`f"[{livro['id']}] ..."`) deixam a formatacao muito mais simples.
+> - Esta funcao **nao altera** dados — nao precisa chamar `salvar_livros`.
 
 **Commit, push e PR:**
 
@@ -324,29 +330,20 @@ git pull origin main
 git checkout -b feature/emprestar-livro
 ```
 
-Substitua a funcao vazia no `biblioteca.py` por:
+**O que a sua funcao precisa fazer:**
 
-```python
-def emprestar_livro(livros):
-    try:
-        id_livro = int(input("ID do livro: "))
-    except ValueError:
-        print("ID inválido.")
-        input("Pressione Enter para continuar...")
-        return
-    for livro in livros:
-        if livro["id"] == id_livro:
-            if livro["disponivel"]:
-                livro["disponivel"] = False
-                salvar_livros(livros)
-                print(f"Livro '{livro['titulo']}' emprestado com sucesso.")
-            else:
-                print("Livro já está emprestado.")
-            input("Pressione Enter para continuar...")
-            return
-    print("Livro não encontrado.")
-    input("Pressione Enter para continuar...")
-```
+1. Pedir ao usuario o **ID do livro** que deseja emprestar.
+2. **Validar** que o valor digitado e um numero inteiro. Se nao for, imprimir `"ID inválido."`, aguardar Enter e encerrar a funcao.
+3. **Procurar** o livro na lista `livros` pelo `id`:
+   - Se encontrar e o campo `disponivel` for `True`: trocar para `False`, chamar `salvar_livros(livros)` e imprimir `"Livro '<titulo>' emprestado com sucesso."`.
+   - Se encontrar mas o livro ja estiver emprestado: imprimir `"Livro já está emprestado."` (nao alterar nada).
+   - Se nao encontrar nenhum livro com aquele ID apos percorrer toda a lista: imprimir `"Livro não encontrado."`.
+4. Em todos os caminhos, aguardar o usuario pressionar Enter antes de voltar ao menu.
+
+> **Dicas:**
+> - Use `try/except ValueError` em volta do `int(input(...))` para capturar entradas invalidas.
+> - Um `for ... in livros:` combinado com `if livro["id"] == id_livro:` resolve a busca.
+> - Quando achar o livro, use `return` depois de tratar — assim a mensagem `"Livro não encontrado."` so executa quando o `for` termina sem encontrar nada.
 
 **Commit, push e PR:**
 
@@ -368,29 +365,19 @@ git pull origin main
 git checkout -b feature/devolver-livro
 ```
 
-Substitua a funcao vazia no `biblioteca.py` por:
+**O que a sua funcao precisa fazer:**
 
-```python
-def devolver_livro(livros):
-    try:
-        id_livro = int(input("ID do livro: "))
-    except ValueError:
-        print("ID inválido.")
-        input("Pressione Enter para continuar...")
-        return
-    for livro in livros:
-        if livro["id"] == id_livro:
-            if not livro["disponivel"]:
-                livro["disponivel"] = True
-                salvar_livros(livros)
-                print(f"Livro '{livro['titulo']}' devolvido com sucesso.")
-            else:
-                print("Livro já está disponível.")
-            input("Pressione Enter para continuar...")
-            return
-    print("Livro não encontrado.")
-    input("Pressione Enter para continuar...")
-```
+A logica e bem parecida com `emprestar_livro`, **so que invertida**.
+
+1. Pedir o **ID do livro** que esta sendo devolvido.
+2. Validar a entrada com `try/except` — se nao for inteiro, imprimir `"ID inválido."`, aguardar Enter e encerrar.
+3. Percorrer a lista `livros` procurando o ID:
+   - Se encontrar e o livro estiver **emprestado** (`disponivel == False`): trocar para `True`, salvar com `salvar_livros(livros)` e imprimir `"Livro '<titulo>' devolvido com sucesso."`.
+   - Se encontrar mas o livro ja estiver disponivel: imprimir `"Livro já está disponível."`.
+   - Se nao encontrar: imprimir `"Livro não encontrado."`.
+4. Sempre aguardar Enter antes de voltar ao menu.
+
+> **Dica:** use o codigo de `emprestar_livro` como referencia e inverta as condicoes — `if not livro["disponivel"]` ao inves de `if livro["disponivel"]`.
 
 **Commit, push e PR:**
 
@@ -412,26 +399,18 @@ git pull origin main
 git checkout -b feature/destruir-livro
 ```
 
-Substitua a funcao vazia no `biblioteca.py` por:
+**O que a sua funcao precisa fazer:**
 
-```python
-def destruir_livro(livros):
-    try:
-        id_livro = int(input("ID do livro: "))
-    except ValueError:
-        print("ID inválido.")
-        input("Pressione Enter para continuar...")
-        return
-    for i, livro in enumerate(livros):
-        if livro["id"] == id_livro:
-            livros.pop(i)
-            salvar_livros(livros)
-            print(f"Livro removido com sucesso.")
-            input("Pressione Enter para continuar...")
-            return
-    print("Livro não encontrado.")
-    input("Pressione Enter para continuar...")
-```
+1. Pedir o **ID do livro** que sera removido.
+2. Validar a entrada com `try/except`. Se nao for inteiro: imprimir `"ID inválido."`, aguardar Enter e encerrar.
+3. Percorrer a lista `livros` procurando o ID:
+   - Se encontrar: **remover o livro** da lista, chamar `salvar_livros(livros)`, imprimir `"Livro removido com sucesso."`, aguardar Enter e encerrar.
+   - Se nao encontrar nenhum livro com aquele ID: imprimir `"Livro não encontrado."` e aguardar Enter.
+
+> **Dicas:**
+> - Para remover um item de uma lista pelo indice, use `livros.pop(i)`.
+> - Use `enumerate(livros)` no `for` para ter acesso simultaneo ao indice `i` e ao livro.
+> - Alternativa mais simples: `livros.remove(livro)` (mas exige ter o objeto, nao o indice).
 
 **Commit, push e PR:**
 

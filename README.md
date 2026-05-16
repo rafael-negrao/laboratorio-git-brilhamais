@@ -46,6 +46,7 @@ O campo `disponivel` alterna entre `true` (disponível para empréstimo) e `fals
 
 ## Materiais da aula
 
-- [`LABORATORIO_GIT.md`](LABORATORIO_GIT.md) — laboratório prático de Git (terminal)
+- [`LABORATORIO_GIT.md`](LABORATORIO_GIT.md) — laboratório prático de Git (terminal) — versão do aluno (sem solução em Python)
+- [`LABORATORIO_GIT_GABARITO.md`](LABORATORIO_GIT_GABARITO.md) — gabarito do professor com as implementações Python prontas
 - [`LABORATORIO_GIT_VSCODE.md`](LABORATORIO_GIT_VSCODE.md) — laboratório prático de Git (VS Code visual)
 - [`COMANDOS_BASICOS.md`](COMANDOS_BASICOS.md) — referência de comandos de terminal (PowerShell / CMD / Linux)
